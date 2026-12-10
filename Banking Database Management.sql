@@ -1,29 +1,26 @@
-Create DATABASE BankingDB;
-
 use BankingDB;
-
-create table Customers (
-customer_id INT primary key,
-First_name varchar(50),
-last_name varchar(50),
-email varchar(50),
-phone int,
-AccountCreationDate date
+CREATE TABLE Customers
+(
+    CustomerID INT,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    Email VARCHAR(100),
+    Phone VARCHAR(15)
 );
 
 describe Customers;
 
-create table Accounts (
-AccountID INT,
-AccouuntType varchar(20),
-Balance Decimal(10,2)
+CREATE TABLE Accounts (
+    AccountID INT,
+    AccountType VARCHAR(20),
+    Balance DECIMAL(10,2)
 );
 
-Create Table Transactions (
-Transaction_ID int,
-TransactionDate date,
-Amount Decimal(10,2),
-TransactionType varchar(20)
+CREATE TABLE Transactions (
+    TransactionID INT,
+    TransactionDate DATE,
+    Amount DECIMAL(10,2),
+    TransactionType VARCHAR(20)
 );
 
 CREATE TABLE Branches (
@@ -45,32 +42,91 @@ CREATE TABLE Loans (
     EndDate DATE
 );
 
-Alter table Customers
-add DatdeofBirth date;
+Describe Accounts;
+Describe Transactions;
+describe Branches;
+describe AccountBranches;
+describe Loans;
 
-alter table Customers
-modify phone varchar(20);
+ALTER TABLE Customers
+ADD DateOfBirth DATE;
+
+describe Customers;
+
+ALTER TABLE Customers
+MODIFY Phone VARCHAR(20);
 
 ALTER TABLE Accounts
 ADD CONSTRAINT chk_MinBalance
 CHECK (Balance >= 1000);
 
-drop table AccountBranches;
+DROP TABLE AccountBranches;
 
-alter table Customers
-ADD primary key (customer_id);
+ALTER TABLE Customers
+ADD PRIMARY KEY (CustomerID);
+
+ALTER TABLE Accounts
+ADD CustomerID INT;
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Customers
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID);
+
+ALTER TABLE Customers
+MODIFY FirstName VARCHAR(50) NOT NULL;
+
+ALTER TABLE Customers
+ADD CONSTRAINT uq_Email UNIQUE (Email);
+
+#########################################
+-- Add Primary Keys
+ALTER TABLE Accounts
+ADD CONSTRAINT PK_Accounts
+PRIMARY KEY (AccountID);
+
+ALTER TABLE Transactions
+ADD CONSTRAINT PK_Transactions
+PRIMARY KEY (TransactionID);
+
+ALTER TABLE Branches
+ADD CONSTRAINT PK_Branches
+PRIMARY KEY (BranchID);
+
+ALTER TABLE Loans
+ADD CONSTRAINT PK_Loans
+PRIMARY KEY (LoanID);
 
 alter table Accounts
-Add customer_id int;
+add BranchID int;
 
 alter table Accounts
-add constraint FK_Accounts_customers
-foreign key (customer_id)
+add constraint FK_accounts_branches
+foreign key (BranchID)
+references Branches(BranchID);
+
+ALTER TABLE Branches
+ADD PRIMARY KEY (BranchID);
+
+ALTER TABLE Transactions
+ADD PRIMARY KEY (Transaction_ID);
+
+describe Transactions;
+
+alter table Transactions
+add AccountID int;
+
+alter table Transactions
+add constraint FK_Transactions_accounts
+foreign key(AccountID)
+references Accounts(AccountID);
+
+alter table Loans
+add customers_id int;
+
+describe Customers;
+
+alter table Loans
+add constraint FK_Loans_customers
+foreign key(customers_id)
 references Customers (customer_id);
-
-alter table Customers
-modify FirstName varchar(50) not null;
-
-alter table Customers
-ADD constraint uq_email unique (email);
 
