@@ -371,3 +371,140 @@ from accounts;
 select Transaction_ID,
 	max(Amount) over() as Maximumtransaction
 from Transactions;
+
+-- lab 5
+select * from customers;
+
+SELECT *
+FROM customers
+WHERE First_name LIKE 'A%';
+
+select *
+from customers
+where email like '%gmail%';
+
+select *
+from customers
+where last_name like '%e';
+
+select *
+from customers
+where First_name like "R%";
+
+select *
+from customers
+where email like "%@gmail%";
+
+select *
+from customers
+where last_name like "%P";
+
+select *
+from customers
+where phone like "%99";
+
+select * 
+from accounts
+where AccouuntType IN ('saving','credit');
+
+select * from Transactions;
+
+select * 
+from Transactions
+where TransactionType in ("check","Withdrawl");
+
+select *
+from customers
+where customer_id in (101,102,105);
+
+select * from accounts;
+
+select *
+from accounts
+where AccouuntType in ("salary","savings");
+
+select *
+from transactions
+where TransactionType in ("Payment","Deposit");
+
+select *
+from customers
+where customer_id in (103,104);
+
+select * 
+from accounts
+where AccountID in (210,211,213);
+
+select *
+from customers
+order by last_name asc;
+
+select *
+from accounts
+order by balance desc;
+
+select *
+from transactions
+order by TransactionDate desc;
+
+select * 
+from customers
+order by First_name asc;
+
+select *
+from accounts
+order by AccouuntType asc;
+
+select * 
+from transactions
+order by Amount desc;
+
+select *
+from customers
+order by DatdeofBirth;
+
+select *
+from accounts
+order by Balance desc
+limit 5;
+
+select *
+from customers
+limit 3;
+
+select *
+from transactions
+limit 5 offset 3;
+
+select *
+from transactions
+order by Amount desc
+limit 3;
+
+select * 
+from customers
+limit 4;
+
+select * 
+from customers
+limit 3 offset 2;
+
+select *
+from transactions
+limit 5;
+
+select *
+from accounts
+where AccouuntType = "savings"
+order by Balance desc;
+
+select *
+from customers
+where First_name like "A%"
+limit 5;
+
+select *
+from transactions
+where TransactionType in ("savings","Deposits")
+order by TransactionDate desc;
+
