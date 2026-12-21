@@ -233,3 +233,141 @@ delete from Transactions
 where Transaction_ID = 101;
 
 select * from Transactions;
+
+-- lab4 
+
+use bankingdb;
+
+select * from customers;
+
+Select First_name , last_name , email , phone
+from customers;
+
+select * from Accounts;
+
+select AccountID , AccouuntType , Balance
+from Accounts;
+
+select * from Accounts
+where AccouuntType = "savings";
+
+select * from Accounts
+where Balance > 25000;
+
+select * from Transactions;
+
+select * from Transactions
+where Amount Between 5000 And 20000;
+
+select * from customers
+where customer_id in (101,102,103);
+
+select * from customers
+where First_name like "R%";
+
+select AccountID , AccouuntType, Balance , customer_id , BranchID
+from Accounts;
+
+select * from Transactions
+where Amount between 1000 and 10000;
+
+select * from customers
+where customer_id in (104,105);
+
+select * from customers
+where last_name like "%e";
+
+select * from customers
+order by First_name asc;
+
+select * from Accounts
+order by Balance desc;
+
+select distinct AccouuntType
+from Accounts;
+
+select * from Accounts
+order by Balance desc
+limit 3;
+
+select * from Transactions
+limit 5 offset 2;
+
+select * from customers 
+order by last_name asc;
+
+select * from Transactions
+order by Amount desc limit 5;
+
+select distinct TransactionType
+from Transactions;
+
+select * from Transactions
+limit 4 offset 3;
+
+select * from customers
+where phone is null;
+
+select * from customers
+where email is not null;
+
+select * from customers
+where email is null;
+
+select * from Accounts
+where Balance is not null;
+
+select AccountId
+	Balance,
+    case
+		when Balance >= 50000 then "Premium Account"
+        when Balance >= 250000 then "Standard Account"
+        else "Basic Account"
+	End as AccountCategory
+From Accounts;
+
+select * from Transactions;
+
+select Transaction_ID 
+	Amount,
+    case
+		when Amount >=5000 then "High Transaction"
+        when Amount >=3000 then "Medium Transaction"
+        else "Low Transaction"
+	End as TransactionAmount
+from Transactions;
+
+select * from accounts;
+
+select AccountID,
+		balance,
+        Rank() over(order by balance desc)
+from Accounts;
+
+select Transaction_ID
+	Amount,
+    sum(Amount) over(order by TransactionDate) as RunningTotal
+from Transactions;
+
+select Transaction_ID
+	Amount,
+    avg(Amount) over () as AverageTransaction
+From Transactions;
+
+select * from customers;
+
+select 
+	Balance,
+    rank() over (order by balance) as customerRank
+from accounts;
+
+select * from Transactions;
+
+select AccountID
+	Balance,
+    sum(Balance) over() as runningtotal
+from accounts;
+
+select Transaction_ID,
+	max(Amount) over() as Maximumtransaction
+from Transactions;
