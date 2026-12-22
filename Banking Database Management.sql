@@ -508,3 +508,126 @@ from transactions
 where TransactionType in ("savings","Deposits")
 order by TransactionDate desc;
 
+-- lab 6 
+
+select * from customers;
+
+
+select 
+First_name,
+upper(First_name) as upeerCaseName
+from customers;
+
+select 
+First_name,
+lower(First_name) as lowercaseName
+from customers;
+
+select 
+First_name,
+length(First_name) as  NameLength
+from customers;
+
+select 
+First_name,
+Left(First_name,3) as initials
+from  customers;
+
+select 
+concat(First_name,' - ',last_name) as FullName
+from customers;
+
+select Round(1256.75) as Rounded_Value;
+
+select ceil(1256.25) as ceiling_value;
+
+select floor(1256.75) as floor_value;
+
+select abs(-2500) as Absolute_value;
+
+select mod(25,4) as remainder;
+
+select * from customers;
+
+select curdate();
+
+select now();
+
+select 
+customer_id,
+year(datdeofbirth) as birthyear
+from customers;
+
+select
+customer_id,
+month(datdeofbirth) as Birthmonth
+from customers;
+
+select 
+customer_id,
+datediff(current_date(),datdeofbirth) as days
+from customers;
+
+select
+	First_name,
+    datdeofbirth,
+    if(year(datdeofbirth) <= 1995,
+    "Adult",
+    "young") as category
+from customers;
+
+select 
+	First_name,
+    ifnull(phone,"Not available") as phonenumber
+from customers;
+
+SELECT 
+GREATEST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS LatestBirthDate;
+
+SELECT LEAST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS EarliestBirthDate;
+
+SELECT
+    First_name,
+    NULLIF(First_name,'Priya') AS Result
+FROM Customers;
+    
+select sum(Balance) as total_balance
+from accounts;
+
+select avg(Balance) as avg_balance1
+from accounts;
+
+select max(Balance) as max_balance
+from accounts;
+
+select min(Balance) as min_balance
+from accounts;
+
+select count(*) as total_accounts
+from accounts;
+
+select 
+	AccouuntType,
+    sum(Balance) as total_balance
+from accounts
+group by AccouuntType;
+
+select * from accounts;
+
+SELECT 
+    AccouuntType,
+    SUM(Balance) AS TotalBalance
+FROM accounts
+GROUP BY AccouuntType
+HAVING SUM(Balance) > 25000;
+
