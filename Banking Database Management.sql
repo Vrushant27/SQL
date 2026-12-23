@@ -692,3 +692,35 @@ SELECT
         ORDER BY LoanAmount DESC
     ) AS NextLoanAmount
 FROM Loans;
+
+-- lab 8
+select * from Transactions;
+
+select a.AccountID,a.AccouuntType,a.Balance,
+		t.Transaction_ID,t.TransactionDate,t.TransactionType,t.Amount
+from Accounts a
+inner join Transactions t
+on a.AccountID = t.AccountID;
+
+select a.AccountID,a.AccouuntType,a.Balance,
+		t.Transaction_ID,t.TransactionDate,t.TransactionType,t.Amount
+from accounts a
+left join Transactions t
+on a.AccountID = t.AccountID;
+
+select 
+	a.AccountID,a.AccouuntType,a.Balance,
+	t.Transaction_ID,t.TransactionDate,t.TransactionType,t.Amount
+from accounts a
+inner join transactions t
+on a.AccountID = t.AccountID
+where t.TransactionType = "Deposit";
+
+select 
+	a.AccountID,a.AccouuntType,a.Balance,
+	t.Transaction_ID,t.TransactionDate,t.TransactionType,t.Amount
+from accounts a
+inner join transactions t
+on a.AccountID = t.AccountID
+where a.Balance > 30000
+order by a.Balance desc;
